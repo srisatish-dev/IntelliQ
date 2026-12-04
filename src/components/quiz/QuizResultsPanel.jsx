@@ -1,5 +1,5 @@
 import { CheckCircle2, XCircle, ArrowRight, RotateCcw, Sigma } from 'lucide-react';
-import { Badge, Button, Card, ProgressBar } from '../ui';
+import { Badge, Button, Card, ProgressBar, ProgressRing } from '../ui';
 
 /**
  * Step 3: Evaluated Quiz Results with score summary, topic breakdown, weak areas, and explanations.
@@ -19,48 +19,39 @@ export function QuizResultsPanel({ evaluation, onRetakeNewQuiz }) {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Score Summary Banner */}
-      <Card className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-        <div className="lg:col-span-7 flex flex-col gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <Badge tone={scoreTone}>Evaluation Complete</Badge>
-            <Badge tone="accent">Synced to Adaptive Learning</Badge>
+      {/* Score Summary Banner with Circular Progress Ring */}
+      <Card variant="tint" className="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="flex items-center gap-5">
+          <ProgressRing
+            value={evaluation.percentage}
+            size={76}
+            strokeWidth={7}
+            tone={scoreTone}
+          />
+          <div className="flex flex-col gap-1.5">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Badge tone={scoreTone}>Evaluation Complete</Badge>
+              <Badge tone="accent">Synced to Adaptive Learning</Badge>
+            </div>
+            <h2 className="font-display text-2xl font-extrabold text-text-primary tabular-nums">
+              {evaluation.correctCount} / {evaluation.totalCount} Correct (
+              {evaluation.percentage}%)
+            </h2>
+            <p className="text-sm text-text-secondary leading-relaxed max-w-xl">
+              {evaluation.summaryFeedback}
+            </p>
           </div>
-          <h2 className="font-display text-2xl font-bold text-text-primary tabular-nums">
-            {evaluation.correctCount} / {evaluation.totalCount} Correct (
-            {evaluation.percentage}%)
-          </h2>
-          <p className="text-sm text-text-secondary leading-relaxed">
-            {evaluation.summaryFeedback}
-          </p>
         </div>
 
-        <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3">
-          <div className="grid grid-cols-2 gap-3 w-full">
-            <div className="p-3 rounded-lg bg-surface-subtle border border-border-subtle">
-              <span className="text-[11px] text-text-muted block">Correct</span>
-              <span className="font-display text-lg font-bold text-status-success tabular-nums">
-                {evaluation.correctCount}
-              </span>
-            </div>
-            <div className="p-3 rounded-lg bg-surface-subtle border border-border-subtle">
-              <span className="text-[11px] text-text-muted block">Needs Review</span>
-              <span className="font-display text-lg font-bold text-status-danger tabular-nums">
-                {evaluation.incorrectCount}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 w-full justify-end">
-            <Button variant="secondary" size="sm" onClick={onRetakeNewQuiz}>
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>New Quiz</span>
-            </Button>
-            <Button to="/adaptive" variant="primary" size="sm">
-              <span>View Adaptive Plan</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Button>
-          </div>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <Button variant="outline" size="md" onClick={onRetakeNewQuiz}>
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>New Quiz</span>
+          </Button>
+          <Button to="/adaptive" variant="primary" size="md">
+            <span>View Adaptive Plan</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Button>
         </div>
       </Card>
 

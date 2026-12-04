@@ -78,8 +78,8 @@ function TutorMessageCard({
               ) : null}
 
               {section.math?.length ? (
-                <div className="rounded-lg bg-canvas border border-border-subtle px-3.5 py-2.5 overflow-x-auto">
-                  <pre className="font-mono text-xs text-accent-tint-text leading-relaxed whitespace-pre">
+                <div className="rounded-xl bg-surface border border-border-subtle px-3.5 py-2.5 overflow-x-auto">
+                  <pre className="font-mono text-xs text-accent-text leading-relaxed whitespace-pre">
                     {section.math.join('\n')}
                   </pre>
                 </div>
@@ -201,16 +201,16 @@ export function TutorMessageList({
         if (message.role === 'student') {
           return (
             <div key={message.id} className="flex items-start justify-end gap-2.5">
-              <div className="max-w-xl rounded-[10px] bg-accent-primary text-white px-4 py-3 flex flex-col gap-1 shadow-card">
+              <div className="max-w-xl rounded-2xl rounded-tr-sm iq-card-gradient text-white px-4 py-3 flex flex-col gap-1">
                 <p className="text-sm leading-relaxed whitespace-pre-wrap">
                   {message.text}
                 </p>
-                <span className="text-[11px] text-white/75 self-end tabular-nums">
+                <span className="text-[11px] text-white/80 self-end tabular-nums">
                   {message.timestamp}
                 </span>
               </div>
               <div
-                className="w-8 h-8 rounded-full bg-accent-tint border border-accent-primary/35 text-accent-tint-text text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5"
+                className="w-8 h-8 rounded-full bg-accent-tint border border-accent-primary/35 text-accent-tint-text text-xs font-bold flex items-center justify-center shrink-0 mt-0.5"
                 title={STUDENT_PROFILE.name}
               >
                 {STUDENT_PROFILE.initials}

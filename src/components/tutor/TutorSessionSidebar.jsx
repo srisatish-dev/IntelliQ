@@ -1,8 +1,8 @@
 import { MessageSquare, Plus } from 'lucide-react';
-import { Button, Card } from '../ui';
+import { Button } from '../ui';
 
 /**
- * Left session list displaying ongoing and past conversations in the current session.
+ * Integrated conversation session rail for the AI Personal Tutor studio.
  */
 export function TutorSessionSidebar({
   sessions,
@@ -12,7 +12,7 @@ export function TutorSessionSidebar({
   disabled = false,
 }) {
   return (
-    <Card className="lg:col-span-3 flex flex-col gap-4 p-4 h-full">
+    <aside className="lg:w-[260px] shrink-0 bg-surface-subtle/70 border-b lg:border-b-0 lg:border-r border-border-subtle p-4 flex flex-col gap-4">
       <Button
         variant="primary"
         onClick={onNewConversation}
@@ -25,7 +25,7 @@ export function TutorSessionSidebar({
 
       <div className="flex flex-col gap-2 min-h-0 flex-1">
         <div className="flex items-center justify-between px-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">
             Conversation History
           </span>
           <span className="text-[11px] font-mono text-text-muted tabular-nums">
@@ -33,7 +33,7 @@ export function TutorSessionSidebar({
           </span>
         </div>
 
-        <div className="flex flex-col gap-1.5 overflow-y-auto pr-0.5">
+        <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto pb-1 lg:pb-0">
           {sessions.map((session) => {
             const isActive = session.id === activeSessionId;
             const messageCount = session.messages.length;
@@ -44,16 +44,16 @@ export function TutorSessionSidebar({
                 onClick={() => onSelectSession(session.id)}
                 disabled={disabled}
                 aria-current={isActive ? 'true' : undefined}
-                className={`w-full text-left p-3 rounded-lg border transition-colors duration-150 flex flex-col gap-1 cursor-pointer disabled:opacity-60 ${
+                className={`min-w-[190px] lg:min-w-0 w-full text-left p-3 rounded-2xl border transition-all duration-150 flex flex-col gap-1 cursor-pointer disabled:opacity-60 ${
                   isActive
-                    ? 'bg-accent-tint border-accent-primary/35 text-text-primary'
-                    : 'bg-surface-subtle border-border-subtle text-text-secondary hover:bg-surface-hover hover:text-text-primary'
+                    ? 'bg-surface border-accent-primary/50 shadow-card text-text-primary'
+                    : 'bg-transparent border-transparent text-text-secondary hover:bg-surface/70 hover:text-text-primary'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`text-xs font-semibold truncate ${
-                      isActive ? 'text-accent-tint-text' : 'text-text-primary'
+                    className={`text-xs font-bold truncate ${
+                      isActive ? 'text-accent-text' : 'text-text-primary'
                     }`}
                   >
                     {session.title}
@@ -79,6 +79,6 @@ export function TutorSessionSidebar({
           })}
         </div>
       </div>
-    </Card>
+    </aside>
   );
 }

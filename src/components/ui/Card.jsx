@@ -1,13 +1,15 @@
 const CARD_VARIANTS = {
   default: 'bg-surface border border-border-subtle shadow-card',
   subtle: 'bg-surface-subtle border border-border-subtle',
+  tint: 'iq-pastel-surface border border-accent-primary/20 shadow-card',
+  gradient: 'iq-card-gradient text-white border border-transparent',
   interactive:
-    'bg-surface border border-border-subtle shadow-card hover:border-border-strong hover:bg-surface-hover/50 transition-colors duration-150',
+    'bg-surface border border-border-subtle shadow-card hover:border-accent-primary/45 hover:-translate-y-0.5 hover:shadow-popover transition-all duration-150',
   accent: 'bg-surface border border-accent-primary/40 shadow-card',
 };
 
 /**
- * Base surface container for IntelliQ panels and content blocks.
+ * Base surface container for IntelliQ panels and bento cards.
  */
 export function Card({
   children,
@@ -19,7 +21,7 @@ export function Card({
 }) {
   return (
     <Component
-      className={`rounded-[10px] ${CARD_VARIANTS[variant] || CARD_VARIANTS.default} ${padding} ${className}`}
+      className={`rounded-3xl ${CARD_VARIANTS[variant] || CARD_VARIANTS.default} ${padding} ${className}`}
       {...props}
     >
       {children}
@@ -37,7 +39,7 @@ export function CardHeader({ children, className = '' }) {
 
 export function CardTitle({ children, className = '' }) {
   return (
-    <h3 className={`font-display text-base font-semibold text-text-primary ${className}`}>
+    <h3 className={`font-display text-base font-bold text-text-primary ${className}`}>
       {children}
     </h3>
   );

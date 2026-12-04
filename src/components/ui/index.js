@@ -6,5 +6,6 @@ export { MetricCard } from './MetricCard';
 export { Modal } from './Modal';
 export { PageHeader } from './PageHeader';
 export { ProgressBar } from './ProgressBar';
+export { ProgressRing } from './ProgressRing';
 export { LoadingState, EmptyState, FeaturePlaceholderNotice } from './States';
 export { Tabs } from './Tabs';

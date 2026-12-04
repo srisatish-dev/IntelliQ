@@ -20,12 +20,12 @@ export function MobileDrawer({ open, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
-      <div className="fixed inset-0 bg-black/65" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 bg-black/45 backdrop-blur-[1px]" onClick={onClose} aria-hidden="true" />
       <div className="relative z-10 w-72 max-w-[85vw] h-full bg-shell border-r border-border-subtle flex flex-col justify-between">
         <div className="flex flex-col flex-1 min-h-0">
-          <div className="h-14 px-4 border-b border-border-subtle flex items-center justify-between shrink-0">
+          <div className="h-15 px-4 border-b border-border-subtle flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-md bg-accent-primary text-white flex items-center justify-center">
+              <div className="w-8 h-8 rounded-2xl iq-card-gradient text-white flex items-center justify-center shadow-xs">
                 <GraduationCap className="w-4 h-4" aria-hidden="true" />
               </div>
               <span className="font-display text-sm font-bold text-text-primary">
@@ -36,7 +36,7 @@ export function MobileDrawer({ open, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="p-1.5 rounded-md text-text-secondary hover:bg-surface-hover hover:text-text-primary cursor-pointer"
+              className="p-1.5 rounded-xl text-text-secondary hover:bg-surface-hover hover:text-text-primary cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -48,8 +48,8 @@ export function MobileDrawer({ open, onClose }) {
         </div>
 
         <div className="p-3 border-t border-border-subtle shrink-0">
-          <div className="flex items-center gap-2.5 p-2 rounded-lg bg-surface-subtle border border-border-subtle">
-            <div className="w-8 h-8 rounded-full bg-accent-tint border border-accent-primary/30 text-accent-tint-text text-xs font-semibold flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-surface-subtle border border-border-subtle">
+            <div className="w-8 h-8 rounded-full bg-accent-primary text-white text-xs font-bold flex items-center justify-center shrink-0">
               {STUDENT_PROFILE.initials}
             </div>
             <div className="flex flex-col min-w-0">

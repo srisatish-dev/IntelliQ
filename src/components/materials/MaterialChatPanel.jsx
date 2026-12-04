@@ -59,7 +59,7 @@ export function MaterialChatPanel({
   return (
     <Card
       padding="p-0"
-      className="lg:col-span-6 flex flex-col justify-between overflow-hidden min-h-[540px] lg:h-[calc(100vh-14.5rem)]"
+      className="lg:col-span-5 flex flex-col justify-between overflow-hidden min-h-[540px] lg:h-[calc(100vh-13.5rem)]"
     >
       {/* Header */}
       <div className="px-4 py-3 border-b border-border-subtle bg-surface-subtle flex items-center justify-between gap-3">
@@ -148,13 +148,13 @@ export function MaterialChatPanel({
           if (msg.role === 'student') {
             return (
               <div key={msg.id} className="flex items-start justify-end gap-2.5">
-                <div className="max-w-md rounded-[10px] bg-accent-primary text-white px-3.5 py-2.5 flex flex-col gap-1">
+                <div className="max-w-md rounded-2xl rounded-tr-sm iq-card-gradient text-white px-4 py-2.5 flex flex-col gap-1">
                   <p className="text-sm leading-relaxed">{msg.text}</p>
-                  <span className="text-[11px] text-white/75 self-end tabular-nums">
+                  <span className="text-[11px] text-white/80 self-end tabular-nums">
                     {msg.timestamp}
                   </span>
                 </div>
-                <div className="w-7 h-7 rounded-full bg-accent-tint border border-accent-primary/35 text-accent-tint-text text-[11px] font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-7 h-7 rounded-full bg-accent-tint border border-accent-primary/35 text-accent-tint-text text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                   {STUDENT_PROFILE.initials}
                 </div>
               </div>
@@ -165,7 +165,7 @@ export function MaterialChatPanel({
           return (
             <article
               key={msg.id}
-              className="rounded-[10px] bg-surface-subtle border border-border-subtle p-4 flex flex-col gap-3"
+              className="rounded-2xl bg-surface-subtle border border-border-subtle p-4 flex flex-col gap-3"
             >
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-border-subtle/80">
                 <span className="text-xs font-semibold text-accent-text">
@@ -249,7 +249,7 @@ export function MaterialChatPanel({
           <div
             role="status"
             aria-live="polite"
-            className="rounded-[10px] bg-surface-subtle border border-border-subtle px-4 py-3 flex items-center gap-2.5 text-sm text-text-secondary"
+            className="rounded-2xl bg-surface-subtle border border-border-subtle px-4 py-3 flex items-center gap-2.5 text-sm text-text-secondary"
           >
             <Loader2 className="w-4 h-4 animate-spin text-accent-text shrink-0" aria-hidden="true" />
             <span>Searching {activeDocument.name} for an answer...</span>

@@ -20,7 +20,7 @@ export function FormulaInputPanel({
   };
 
   return (
-    <Card className="lg:col-span-5 flex flex-col gap-5">
+    <Card className="lg:col-span-4 flex flex-col gap-5">
       <div className="flex flex-col gap-1">
         <h2 className="font-display text-base font-semibold text-text-primary">
           Problem Input

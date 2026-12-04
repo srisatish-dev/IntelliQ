@@ -6,8 +6,14 @@ import {
   QUIZ_SUBJECTS,
 } from '../../data/quizData';
 
+const DIFFICULTY_HINT = {
+  Easy: 'Core definitions & concepts',
+  Medium: 'Applied reasoning & standard derivations',
+  Hard: 'Edge cases & multi-step synthesis',
+};
+
 /**
- * Step 1: Quiz Configuration form (Subject, Topic, Difficulty, Question Count & Type).
+ * Step 1: Visual Quiz Configuration (Subject, Topic, Difficulty Cards, Question Count Pills).
  */
 export function QuizSetupPanel({
   config,
@@ -29,13 +35,13 @@ export function QuizSetupPanel({
   };
 
   return (
-    <Card className="max-w-3xl flex flex-col gap-6">
+    <Card className="p-6 sm:p-7 flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <h2 className="font-display text-lg font-semibold text-text-primary">
+        <h2 className="font-display text-lg font-extrabold text-text-primary">
           Configure Practice Quiz
         </h2>
         <p className="text-sm text-text-secondary">
-          Select a subject, topic, and difficulty level. Answers are evaluated with detailed explanations and synced to Adaptive Learning.
+          Select your subject, topic, difficulty tier, and question count. Evaluated results automatically calibrate Adaptive Learning.
         </p>
       </div>
 
@@ -71,28 +77,96 @@ export function QuizSetupPanel({
             ))}
           </SelectField>
         </FieldLabel>
+      </div>
 
-        <FieldLabel label="Difficulty">
-          <SelectField
-            id="quiz-difficulty"
-            value={config.difficulty}
-            disabled={isGenerating}
-            onChange={(e) =>
-              onChangeConfig({ ...config, difficulty: e.target.value })
-            }
-          >
-            {QUIZ_DIFFICULTIES.map((level) => (
-              <option key={level} value={level}>
-                {level}
-              </option>
-            ))}
-          </SelectField>
-        </FieldLabel>
-
-        <FieldLabel
-          label="Number of Questions"
-          hint="Adjusts if topic pool is smaller"
+      {/* Visual Difficulty Cards */}
+      <div className="flex flex-col gap-2">
+        <label
+          htmlFor="quiz-difficulty"
+          className="text-xs font-semibold text-text-secondary tracking-wide"
         >
+          Difficulty Level
+        </label>
+        {/* Keep #quiz-difficulty accessible as select or sync with visual cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {QUIZ_DIFFICULTIES.map((level) => {
+            const selected = config.difficulty === level;
+            return (
+              <button
+                key={level}
+                type="button"
+                disabled={isGenerating}
+                onClick={() =>
+                  onChangeConfig({ ...config, difficulty: level })
+                }
+                aria-pressed={selected}
+                className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer ${
+                  selected
+                    ? 'bg-accent-tint border-accent-primary shadow-card'
+                    : 'bg-surface-subtle border-border-subtle hover:border-border-strong'
+                }`}
+              >
+                <span
+                  className={`font-display text-sm font-bold block ${
+                    selected ? 'text-accent-tint-text' : 'text-text-primary'
+                  }`}
+                >
+                  {level}
+                </span>
+                <span className="text-[11px] text-text-muted mt-0.5 block">
+                  {DIFFICULTY_HINT[level]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <SelectField
+          id="quiz-difficulty"
+          value={config.difficulty}
+          disabled={isGenerating}
+          onChange={(e) =>
+            onChangeConfig({ ...config, difficulty: e.target.value })
+          }
+          className="sr-only"
+          aria-label="Difficulty"
+        >
+          {QUIZ_DIFFICULTIES.map((level) => (
+            <option key={level} value={level}>
+              {level}
+            </option>
+          ))}
+        </SelectField>
+      </div>
+
+      {/* Question Count Pills + Format */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="quiz-count"
+            className="text-xs font-semibold text-text-secondary tracking-wide"
+          >
+            Number of Questions
+          </label>
+          <div className="flex items-center gap-2">
+            {QUIZ_COUNTS.map((num) => {
+              const selected = config.count === num;
+              return (
+                <button
+                  key={num}
+                  type="button"
+                  disabled={isGenerating}
+                  onClick={() => onChangeConfig({ ...config, count: num })}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer tabular-nums ${
+                    selected
+                      ? 'bg-accent-primary text-white border-accent-primary'
+                      : 'bg-surface-subtle text-text-secondary border-border-subtle hover:text-text-primary'
+                  }`}
+                >
+                  {num} Questions
+                </button>
+              );
+            })}
+          </div>
           <SelectField
             id="quiz-count"
             value={config.count}
@@ -100,6 +174,8 @@ export function QuizSetupPanel({
             onChange={(e) =>
               onChangeConfig({ ...config, count: Number(e.target.value) })
             }
+            className="sr-only"
+            aria-label="Number of Questions"
           >
             {QUIZ_COUNTS.map((num) => (
               <option key={num} value={num}>
@@ -107,44 +183,21 @@ export function QuizSetupPanel({
               </option>
             ))}
           </SelectField>
-        </FieldLabel>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <span className="text-xs font-semibold text-text-secondary tracking-wide">
-          Question Format
-        </span>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label className="flex items-center gap-2.5 p-3 rounded-lg border border-accent-primary/50 bg-accent-tint/40 cursor-pointer">
-            <input
-              type="radio"
-              name="quiz-type"
-              checked
-              readOnly
-              className="accent-accent-primary"
-            />
-            <div className="flex flex-col">
-              <span className="text-sm font-medium text-text-primary">
-                Multiple Choice (MCQ)
-              </span>
-              <span className="text-xs text-text-secondary">
-                Instant evaluation with step-by-step explanations
-              </span>
-            </div>
-          </label>
         </div>
-      </div>
 
-      <div className="pt-2 border-t border-border-subtle flex items-center justify-end">
-        <Button
-          id="generate-quiz-btn"
-          variant="primary"
-          disabled={isGenerating}
-          onClick={onGenerate}
-        >
-          <Sparkles className="w-4 h-4" aria-hidden="true" />
-          <span>Generate Quiz</span>
-        </Button>
+        <div className="flex items-center justify-end">
+          <Button
+            id="generate-quiz-btn"
+            variant="primary"
+            size="lg"
+            disabled={isGenerating}
+            onClick={onGenerate}
+            className="w-full sm:w-auto"
+          >
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
+            <span>Generate Quiz</span>
+          </Button>
+        </div>
       </div>
     </Card>
   );

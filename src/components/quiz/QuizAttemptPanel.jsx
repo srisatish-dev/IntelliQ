@@ -35,7 +35,7 @@ export function QuizAttemptPanel({
   const selectedOption = answers[activeQuestion.id];
 
   return (
-    <Card className="max-w-3xl flex flex-col gap-6">
+    <Card className="p-6 sm:p-7 flex flex-col gap-6">
       {/* Header + Progress */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border-subtle">
         <div className="flex flex-col gap-1">
@@ -115,11 +115,17 @@ export function QuizAttemptPanel({
                   }}
                   className="mt-0.5 accent-accent-primary cursor-pointer"
                 />
-                <span className="text-sm leading-snug">
-                  <strong className="font-mono text-xs mr-2 text-accent-text">
-                    {letter}.
-                  </strong>
-                  {optionText}
+                <span className="flex items-center gap-3 text-sm leading-snug">
+                  <span
+                    className={`w-7 h-7 rounded-full font-mono text-xs font-bold flex items-center justify-center shrink-0 ${
+                      isSelected
+                        ? 'bg-accent-primary text-white'
+                        : 'bg-surface border border-border-subtle text-text-secondary'
+                    }`}
+                  >
+                    {letter}
+                  </span>
+                  <span>{optionText}</span>
                 </span>
               </label>
             );

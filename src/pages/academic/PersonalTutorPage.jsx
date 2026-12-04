@@ -175,26 +175,12 @@ export function PersonalTutorPage() {
   };
 
   return (
-    <div className="flex flex-col gap-5">
-      <PageHeader
-        section={`${routeMeta.section} • ${routeMeta.groupLabel}`}
-        title={routeMeta.label}
-        description={routeMeta.description}
-        actions={
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={handleNewConversation}
-            disabled={isGenerating}
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>New Conversation</span>
-          </Button>
-        }
-      />
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* Session History */}
+    <div className="flex flex-col gap-4">
+      {/* Unified Full-Height Conversational Studio Frame */}
+      <Card
+        padding="p-0"
+        className="flex flex-col lg:flex-row min-h-[600px] lg:h-[calc(100vh-7.5rem)] overflow-hidden"
+      >
         <TutorSessionSidebar
           sessions={sessions}
           activeSessionId={activeSession.id}
@@ -203,18 +189,26 @@ export function PersonalTutorPage() {
           disabled={isGenerating}
         />
 
-        {/* Chat Workspace */}
-        <Card
-          padding="p-0"
-          className="lg:col-span-9 flex flex-col justify-between min-h-[540px] lg:h-[calc(100vh-14.5rem)] overflow-hidden"
-        >
-          {/* Context Bar (Subject + Optional Topic) */}
-          <div className="px-4 py-3 bg-surface-subtle border-b border-border-subtle flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
-              <div className="flex items-center gap-2 min-w-[210px] flex-1 sm:flex-initial">
+        {/* Right: Conversational Canvas */}
+        <div className="flex-1 flex flex-col justify-between min-w-0 bg-surface">
+          {/* Studio Header + Context Bar */}
+          <div className="px-4 sm:px-6 py-3.5 border-b border-border-subtle iq-hero-surface flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div>
+                <h1 className="font-display text-base sm:text-lg font-extrabold text-text-primary leading-none">
+                  {routeMeta.label}
+                </h1>
+                <p className="text-[11px] text-text-secondary mt-1 hidden sm:block">
+                  {routeMeta.description}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-center gap-1.5">
                 <label
                   htmlFor="tutor-subject"
-                  className="text-xs font-semibold text-text-secondary shrink-0"
+                  className="text-[11px] font-semibold text-text-muted sr-only"
                 >
                   Subject
                 </label>
@@ -225,7 +219,7 @@ export function PersonalTutorPage() {
                   onChange={(e) =>
                     updateActiveSessionMeta({ subject: e.target.value })
                   }
-                  className="py-1.5 text-xs"
+                  className="py-1.5 text-xs rounded-full bg-surface min-w-[165px]"
                 >
                   {TUTOR_SUBJECTS.map((subj) => (
                     <option key={subj.id} value={subj.label}>
@@ -235,10 +229,10 @@ export function PersonalTutorPage() {
                 </SelectField>
               </div>
 
-              <div className="flex items-center gap-2 min-w-[200px] flex-1 sm:max-w-xs">
+              <div className="flex items-center gap-1.5">
                 <label
                   htmlFor="tutor-topic"
-                  className="text-xs font-semibold text-text-secondary shrink-0"
+                  className="text-[11px] font-semibold text-text-muted sr-only"
                 >
                   Topic
                 </label>
@@ -251,7 +245,7 @@ export function PersonalTutorPage() {
                   onChange={(e) =>
                     updateActiveSessionMeta({ topic: e.target.value })
                   }
-                  className="py-1.5 text-xs"
+                  className="py-1.5 text-xs rounded-full bg-surface w-44 sm:w-52"
                 />
                 <datalist id="tutor-topic-options">
                   {subjectEntry.topics.map((topicName) => (
@@ -259,58 +253,74 @@ export function PersonalTutorPage() {
                   ))}
                 </datalist>
               </div>
-            </div>
 
-            <Badge tone="accent" className="shrink-0">
-              {activeSession.messages.length > 0
-                ? `${Math.ceil(activeSession.messages.length / 2)} turn${
-                    Math.ceil(activeSession.messages.length / 2) === 1 ? '' : 's'
-                  }`
-                : 'Ready'}
-            </Badge>
+              <Badge tone="accent" className="shrink-0">
+                {activeSession.messages.length > 0
+                  ? `${Math.ceil(activeSession.messages.length / 2)} turn${
+                      Math.ceil(activeSession.messages.length / 2) === 1 ? '' : 's'
+                    }`
+                  : 'Ready'}
+              </Badge>
+
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleNewConversation}
+                disabled={isGenerating}
+                className="hidden sm:inline-flex"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>New Chat</span>
+              </Button>
+            </div>
           </div>
 
           {/* Messages / Starter Prompts */}
-          <TutorMessageList
-            messages={activeSession.messages}
-            suggestedQuestions={starterQuestions}
-            selectedSubject={activeSession.subject}
-            isGenerating={isGenerating}
-            onSelectStarter={handleSelectStarter}
-            onRequestSimpler={handleRequestSimpler}
-            onSelectFollowUp={(prompt) => submitQuestion({ questionText: prompt })}
-          />
-
-          {/* Message Input Bar */}
-          <form
-            onSubmit={handleFormSubmit}
-            className="p-3.5 sm:p-4 bg-surface border-t border-border-subtle flex items-center gap-2.5"
-          >
-            <TextInput
-              id="tutor-question-input"
-              type="text"
-              value={inputValue}
-              disabled={isGenerating}
-              onChange={(e) => setInputValue(e.target.value)}
-              placeholder={
-                activeSession.topic
-                  ? `Ask a question or follow-up about ${activeSession.topic}...`
-                  : 'Ask an academic question or request a simpler explanation...'
-              }
-              aria-label="Ask AI Personal Tutor"
-              className="flex-1"
+          <div className="flex-1 min-h-0 flex flex-col max-w-4xl w-full mx-auto">
+            <TutorMessageList
+              messages={activeSession.messages}
+              suggestedQuestions={starterQuestions}
+              selectedSubject={activeSession.subject}
+              isGenerating={isGenerating}
+              onSelectStarter={handleSelectStarter}
+              onRequestSimpler={handleRequestSimpler}
+              onSelectFollowUp={(prompt) => submitQuestion({ questionText: prompt })}
             />
-            <Button
-              type="submit"
-              variant="primary"
-              disabled={isGenerating || !inputValue.trim()}
+          </div>
+
+          {/* Floating Composer Bar */}
+          <div className="px-4 sm:px-6 py-3.5 border-t border-border-subtle bg-surface-subtle/40">
+            <form
+              onSubmit={handleFormSubmit}
+              className="max-w-4xl mx-auto p-1.5 pl-4 rounded-full bg-surface border border-border-strong shadow-card flex items-center gap-2"
             >
-              <span>Ask Tutor</span>
-              <Send className="w-3.5 h-3.5" aria-hidden="true" />
-            </Button>
-          </form>
-        </Card>
-      </div>
+              <input
+                id="tutor-question-input"
+                type="text"
+                value={inputValue}
+                disabled={isGenerating}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder={
+                  activeSession.topic
+                    ? `Ask a question or follow-up about ${activeSession.topic}...`
+                    : 'Ask an academic question or request a simpler explanation...'
+                }
+                aria-label="Ask AI Personal Tutor"
+                className="flex-1 bg-transparent text-sm text-text-primary placeholder:text-text-muted focus:outline-none min-w-0"
+              />
+              <Button
+                type="submit"
+                variant="primary"
+                size="md"
+                disabled={isGenerating || !inputValue.trim()}
+              >
+                <span>Ask Tutor</span>
+                <Send className="w-3.5 h-3.5" aria-hidden="true" />
+              </Button>
+            </form>
+          </div>
+        </div>
+      </Card>
     </div>
   );
 }

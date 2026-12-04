@@ -54,7 +54,7 @@ export function ConceptBreakdownPanels({
           </div>
 
           {explanation.analogy ? (
-            <div className="rounded-lg bg-accent-tint/50 border border-accent-primary/30 px-4 py-3 flex flex-col gap-1">
+            <div className="rounded-2xl bg-accent-tint/50 border border-accent-primary/25 px-4 py-3 flex flex-col gap-1">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-tint-text">
                 Intuitive Analogy
               </span>
@@ -65,11 +65,11 @@ export function ConceptBreakdownPanels({
           ) : null}
 
           {explanation.formula ? (
-            <div className="rounded-lg bg-canvas border border-border-subtle px-3.5 py-2.5 overflow-x-auto">
+            <div className="rounded-xl bg-surface-subtle border border-border-subtle px-3.5 py-2.5 overflow-x-auto">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-text-muted block mb-1">
                 Key Relationship
               </span>
-              <code className="font-mono text-xs text-accent-tint-text">
+              <code className="font-mono text-xs text-accent-text font-medium">
                 {explanation.formula}
               </code>
             </div>
@@ -94,7 +94,7 @@ export function ConceptBreakdownPanels({
             {subtopics.map((sub) => (
               <div
                 key={sub.id}
-                className="p-3.5 rounded-lg bg-surface-subtle border border-border-subtle flex flex-col gap-2"
+                className="p-3.5 rounded-2xl bg-surface-subtle border border-border-subtle flex flex-col gap-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <button
@@ -149,7 +149,7 @@ export function ConceptBreakdownPanels({
             {prerequisites.map((prereq) => (
               <li
                 key={prereq.id}
-                className="p-3.5 rounded-lg bg-surface-subtle border border-border-subtle flex flex-col gap-2"
+                className="p-3.5 rounded-2xl bg-surface-subtle border border-border-subtle flex flex-col gap-2"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <button
@@ -196,7 +196,7 @@ export function ConceptBreakdownPanels({
             {relatedConcepts.map((related) => (
               <li
                 key={related.id}
-                className="p-3.5 rounded-lg bg-surface-subtle border border-border-subtle flex flex-col gap-2"
+                className="p-3.5 rounded-2xl bg-surface-subtle border border-border-subtle flex flex-col gap-2"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <button

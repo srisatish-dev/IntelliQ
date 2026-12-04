@@ -4,7 +4,14 @@ import {
   INITIAL_QUIZ_HISTORY,
   INITIAL_TOPIC_STATS,
 } from '../data/learningSeedData';
+import { DEFAULT_CAREER_PROFILE } from '../data/careerData';
 import { buildAdaptivePlan } from '../services/adaptiveService';
+import { buildLearningAnalytics } from '../services/analyticsService';
+import {
+  analyzeSkillGaps,
+  computeCareerRecommendations,
+} from '../services/careerService';
+import { buildPersonalizedRoadmap } from '../services/roadmapService';
 
 const LearningContext = createContext(null);
 
@@ -12,6 +19,16 @@ export function LearningProvider({ children }) {
   const [topicStats, setTopicStats] = useState(INITIAL_TOPIC_STATS);
   const [quizHistory, setQuizHistory] = useState(INITIAL_QUIZ_HISTORY);
   const [formulaHistory, setFormulaHistory] = useState(INITIAL_FORMULA_HISTORY);
+
+  // Career Recommendation & Skill Gap shared state (preserved for Personalized Roadmap)
+  const [careerProfile, setCareerProfile] = useState(DEFAULT_CAREER_PROFILE);
+  const [careerRecommendations, setCareerRecommendations] = useState(() =>
+    computeCareerRecommendations(DEFAULT_CAREER_PROFILE)
+  );
+  const [selectedCareerId, setSelectedCareerId] = useState(
+    () => computeCareerRecommendations(DEFAULT_CAREER_PROFILE)[0]?.id || 'ml-engineer'
+  );
+  const [completedTaskIds, setCompletedTaskIds] = useState({});
 
   const adaptivePlan = useMemo(
     () =>
@@ -22,6 +39,56 @@ export function LearningProvider({ children }) {
       }),
     [topicStats, quizHistory, formulaHistory]
   );
+
+  const learningAnalytics = useMemo(
+    () =>
+      buildLearningAnalytics({
+        topicStats,
+        quizHistory,
+        formulaHistory,
+      }),
+    [topicStats, quizHistory, formulaHistory]
+  );
+
+  const selectedCareer = useMemo(
+    () =>
+      careerRecommendations.find((c) => c.id === selectedCareerId) ||
+      careerRecommendations[0] ||
+      null,
+    [careerRecommendations, selectedCareerId]
+  );
+
+  const skillGapAnalysis = useMemo(
+    () =>
+      analyzeSkillGaps({
+        career: selectedCareer,
+        studentSkills: careerProfile.skills,
+      }),
+    [selectedCareer, careerProfile.skills]
+  );
+
+  const personalizedRoadmap = useMemo(
+    () =>
+      buildPersonalizedRoadmap({
+        career: selectedCareer,
+        skillGapAnalysis,
+      }),
+    [selectedCareer, skillGapAnalysis]
+  );
+
+  const roadmapProgress = useMemo(() => {
+    if (!personalizedRoadmap) {
+      return { completedCount: 0, totalCount: 0, percentage: 0 };
+    }
+    const allTasks = personalizedRoadmap.phases.flatMap((p) => p.tasks);
+    const totalCount = allTasks.length;
+    const completedCount = allTasks.filter((t) =>
+      Boolean(completedTaskIds[t.id])
+    ).length;
+    const percentage =
+      totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+    return { completedCount, totalCount, percentage };
+  }, [personalizedRoadmap, completedTaskIds]);
 
   const recordQuizResult = (evaluation) => {
     const entry = {
@@ -57,7 +124,9 @@ export function LearningProvider({ children }) {
           totalCount: evaluation.totalCount,
           lastScore: evaluation.percentage,
           prerequisites: [],
-          isNumerical: evaluation.subject === 'Linear Algebra' || evaluation.subject === 'Physics & Calculus',
+          isNumerical:
+            evaluation.subject === 'Linear Algebra' ||
+            evaluation.subject === 'Physics & Calculus',
           weakAreas: evaluation.weakAreas,
           lastActivity: `Quiz scored ${evaluation.percentage}% • Just now`,
         };
@@ -65,7 +134,6 @@ export function LearningProvider({ children }) {
       }
 
       return prev.map((item, i) => {
-        // When "All Topics" is quizzed, update every matching topic breakdown if available
         const topicBreakdown = evaluation.topicBreakdown?.find(
           (b) => b.topic.toLowerCase() === item.topic.toLowerCase()
         );
@@ -82,7 +150,6 @@ export function LearningProvider({ children }) {
           ? topicBreakdown.total
           : evaluation.totalCount;
 
-        // Weighted blend: recent performance has strong influence (55%) so Adaptive Learning updates clearly
         const updatedMastery = Math.max(
           15,
           Math.min(100, Math.round(item.mastery * 0.45 + earnedPct * 0.55))
@@ -112,7 +179,12 @@ export function LearningProvider({ children }) {
     });
   };
 
-  const recordFormulaPractice = ({ domain, topic, problemSummary, finalAnswer }) => {
+  const recordFormulaPractice = ({
+    domain,
+    topic,
+    problemSummary,
+    finalAnswer,
+  }) => {
     const entry = {
       id: `formula-${Date.now()}`,
       domain,
@@ -139,6 +211,46 @@ export function LearningProvider({ children }) {
     }
   };
 
+  const updateCareerProfileAndMatches = (nextProfile, rankedMatches) => {
+    setCareerProfile(nextProfile);
+    const computed = rankedMatches || computeCareerRecommendations(nextProfile);
+    setCareerRecommendations(computed);
+    if (computed.length > 0 && !computed.some((c) => c.id === selectedCareerId)) {
+      setSelectedCareerId(computed[0].id);
+    }
+  };
+
+  const updateSkillProficiency = (skillName, level) => {
+    setCareerProfile((prev) => {
+      const updated = {
+        ...prev,
+        skills: {
+          ...prev.skills,
+          [skillName]: Math.max(0, Math.min(100, Number(level) || 0)),
+        },
+      };
+      setCareerRecommendations(computeCareerRecommendations(updated));
+      return updated;
+    });
+  };
+
+  const toggleRoadmapTask = (taskId) => {
+    setCompletedTaskIds((prev) => ({
+      ...prev,
+      [taskId]: !prev[taskId],
+    }));
+  };
+
+  const toggleRoadmapPhase = (taskIds, markDone) => {
+    setCompletedTaskIds((prev) => {
+      const next = { ...prev };
+      for (const id of taskIds) {
+        next[id] = markDone;
+      }
+      return next;
+    });
+  };
+
   const resetLearningData = () => {
     setTopicStats(INITIAL_TOPIC_STATS);
     setQuizHistory(INITIAL_QUIZ_HISTORY);
@@ -150,9 +262,23 @@ export function LearningProvider({ children }) {
     quizHistory,
     formulaHistory,
     adaptivePlan,
+    learningAnalytics,
     recordQuizResult,
     recordFormulaPractice,
     resetLearningData,
+    careerProfile,
+    careerRecommendations,
+    selectedCareerId,
+    selectedCareer,
+    skillGapAnalysis,
+    personalizedRoadmap,
+    roadmapProgress,
+    completedTaskIds,
+    toggleRoadmapTask,
+    toggleRoadmapPhase,
+    setSelectedCareerId,
+    updateCareerProfileAndMatches,
+    updateSkillProficiency,
   };
 
   return (

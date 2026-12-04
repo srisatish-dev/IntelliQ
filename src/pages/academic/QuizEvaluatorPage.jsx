@@ -83,9 +83,9 @@ export function QuizEvaluatorPage() {
   };
 
   const stageTabs = [
-    { id: 'setup', label: '1. Quiz Setup' },
-    { id: 'attempt', label: '2. Quiz Attempt' },
-    { id: 'results', label: '3. Evaluation Results' },
+    { id: 'setup', label: '01 · Quiz Setup' },
+    { id: 'attempt', label: '02 · Quiz Attempt' },
+    { id: 'results', label: '03 · Evaluation Results' },
   ];
 
   const handleTabChange = (nextStage) => {
@@ -95,14 +95,14 @@ export function QuizEvaluatorPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 max-w-4xl w-full mx-auto">
       <PageHeader
         section={`${routeMeta.section} • ${routeMeta.groupLabel}`}
         title={routeMeta.label}
         description={routeMeta.description}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-center sm:justify-between gap-3">
         <Tabs items={stageTabs} activeId={stage} onChange={handleTabChange} />
       </div>
 

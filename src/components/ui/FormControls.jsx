@@ -1,5 +1,5 @@
 const BASE_INPUT =
-  'w-full rounded-lg bg-surface-subtle border border-border-subtle px-3 py-2 text-sm text-text-primary placeholder:text-text-muted transition-colors duration-150 focus:bg-surface focus:border-accent-primary focus:outline-none disabled:opacity-50';
+  'w-full rounded-xl bg-surface-subtle border border-border-subtle px-3.5 py-2 text-sm text-text-primary placeholder:text-text-muted transition-colors duration-150 focus:bg-surface focus:border-accent-primary focus:outline-none disabled:opacity-50';
 
 export function FieldLabel({ label, hint, children, className = '' }) {
   return (

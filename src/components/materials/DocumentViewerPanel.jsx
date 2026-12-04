@@ -36,7 +36,7 @@ export function DocumentViewerPanel({
   return (
     <Card
       padding="p-0"
-      className="lg:col-span-6 flex flex-col overflow-hidden min-h-[540px] lg:h-[calc(100vh-14.5rem)]"
+      className="lg:col-span-7 flex flex-col overflow-hidden min-h-[540px] lg:h-[calc(100vh-13.5rem)]"
     >
       {/* Hidden input for uploading another PDF */}
       <input
@@ -139,7 +139,7 @@ export function DocumentViewerPanel({
 
       {/* Extracted Page Content */}
       <div className="flex-1 p-4 sm:p-5 bg-surface-subtle/40 overflow-y-auto flex flex-col gap-3">
-        <div className="rounded-[10px] bg-surface border border-border-subtle p-4 sm:p-5 flex flex-col gap-3">
+        <div className="rounded-2xl bg-surface border border-border-subtle p-4 sm:p-5 flex flex-col gap-3 shadow-xs">
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-border-subtle/80">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
               Extracted Document Text

@@ -32,7 +32,6 @@ export function SidebarNav({ collapsed = false, onExpandSidebar, onNavigate }) {
     getInitialExpandedGroups(pathname)
   );
 
-  // Ensure the group containing the active route opens automatically on navigation.
   useEffect(() => {
     for (const section of NAVIGATION_SECTIONS) {
       for (const group of section.groups) {
@@ -71,10 +70,10 @@ export function SidebarNav({ collapsed = false, onExpandSidebar, onNavigate }) {
           onClick={onNavigate}
           title={OVERVIEW_ROUTE.label}
           className={({ isActive }) =>
-            `flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors duration-150 border ${
+            `flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold transition-colors duration-150 ${
               isActive
-                ? 'bg-accent-tint text-accent-tint-text border-accent-primary/30'
-                : 'text-text-secondary border-transparent hover:bg-surface-hover hover:text-text-primary'
+                ? 'bg-accent-primary text-white shadow-xs'
+                : 'text-text-secondary hover:bg-surface-subtle hover:text-text-primary'
             } ${collapsed ? 'justify-center px-2' : ''}`
           }
         >
@@ -107,10 +106,10 @@ export function SidebarNav({ collapsed = false, onExpandSidebar, onNavigate }) {
                     onClick={() => toggleGroup(group.id)}
                     aria-expanded={!collapsed && isExpanded}
                     title={group.label}
-                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[13px] font-semibold transition-colors duration-150 cursor-pointer ${
+                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[13px] font-semibold transition-colors duration-150 cursor-pointer ${
                       hasActiveChild
                         ? 'text-text-primary bg-surface-subtle'
-                        : 'text-text-secondary hover:bg-surface-hover hover:text-text-primary'
+                        : 'text-text-secondary hover:bg-surface-subtle hover:text-text-primary'
                     } ${collapsed ? 'justify-center px-2' : ''}`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
@@ -141,7 +140,7 @@ export function SidebarNav({ collapsed = false, onExpandSidebar, onNavigate }) {
                   </button>
 
                   {!collapsed && isExpanded ? (
-                    <div className="flex flex-col gap-0.5 pl-4 ml-2.5 border-l border-border-subtle/80 mt-0.5 mb-1">
+                    <div className="flex flex-col gap-0.5 pl-3.5 ml-3 border-l border-border-subtle mt-0.5 mb-1">
                       {group.items.map((item) => {
                         const ItemIcon = item.icon;
                         return (
@@ -151,10 +150,10 @@ export function SidebarNav({ collapsed = false, onExpandSidebar, onNavigate }) {
                             onClick={onNavigate}
                             title={item.label}
                             className={({ isActive }) =>
-                              `flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] transition-colors duration-150 border ${
+                              `flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors duration-150 ${
                                 isActive
-                                  ? 'bg-accent-tint text-accent-tint-text font-medium border-accent-primary/30'
-                                  : 'text-text-secondary border-transparent hover:bg-surface-hover hover:text-text-primary'
+                                  ? 'bg-accent-tint text-accent-tint-text font-semibold'
+                                  : 'text-text-secondary hover:bg-surface-subtle hover:text-text-primary'
                               }`
                             }
                           >

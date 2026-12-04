@@ -125,9 +125,9 @@ export function ConceptSimplificationPage() {
       <Card className="flex flex-col gap-4">
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end"
+          className="flex flex-col sm:grid sm:grid-cols-2 xl:flex xl:flex-row xl:items-end gap-3.5"
         >
-          <div className="md:col-span-4">
+          <div className="xl:flex-[1.5] min-w-0">
             <FieldLabel label="Concept or Topic">
               <TextInput
                 id="concept-input"
@@ -140,7 +140,7 @@ export function ConceptSimplificationPage() {
             </FieldLabel>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="xl:flex-1 min-w-0">
             <FieldLabel label="Subject Context">
               <SelectField
                 id="concept-subject"
@@ -157,7 +157,7 @@ export function ConceptSimplificationPage() {
             </FieldLabel>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="xl:flex-1 min-w-0">
             <FieldLabel label="Depth">
               <SelectField
                 id="concept-difficulty"
@@ -174,12 +174,12 @@ export function ConceptSimplificationPage() {
             </FieldLabel>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="xl:shrink-0">
             <Button
               type="submit"
               variant="primary"
               disabled={isLoading || !conceptInput.trim()}
-              className="w-full"
+              className="w-full xl:w-auto whitespace-nowrap"
             >
               <Sparkles className="w-4 h-4" aria-hidden="true" />
               <span>Simplify &amp; Map</span>

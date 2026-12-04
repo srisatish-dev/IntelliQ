@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { LearningProvider } from './context/LearningContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { AppShell } from './components/layout/AppShell';
 import { OverviewPage } from './pages/OverviewPage';
 import { PersonalTutorPage } from './pages/academic/PersonalTutorPage';
@@ -15,32 +16,34 @@ import { PersonalizedRoadmapPage } from './pages/skills/PersonalizedRoadmapPage'
 
 export function App() {
   return (
-    <LearningProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<AppShell />}>
-            <Route index element={<OverviewPage />} />
+    <ThemeProvider>
+      <LearningProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<AppShell />}>
+              <Route index element={<OverviewPage />} />
 
-            {/* Academic Learning (Features 1-7) */}
-            <Route path="/tutor" element={<PersonalTutorPage />} />
-            <Route path="/materials" element={<StudyMaterialPage />} />
-            <Route path="/concepts" element={<ConceptSimplificationPage />} />
-            <Route path="/quiz" element={<QuizEvaluatorPage />} />
-            <Route path="/formula-solver" element={<FormulaSolverPage />} />
-            <Route path="/adaptive" element={<AdaptiveLearningPage />} />
-            <Route path="/analytics" element={<LearningAnalyticsPage />} />
+              {/* Academic Learning (Features 1-7) */}
+              <Route path="/tutor" element={<PersonalTutorPage />} />
+              <Route path="/materials" element={<StudyMaterialPage />} />
+              <Route path="/concepts" element={<ConceptSimplificationPage />} />
+              <Route path="/quiz" element={<QuizEvaluatorPage />} />
+              <Route path="/formula-solver" element={<FormulaSolverPage />} />
+              <Route path="/adaptive" element={<AdaptiveLearningPage />} />
+              <Route path="/analytics" element={<LearningAnalyticsPage />} />
 
-            {/* Skill Development (Features 8-10) */}
-            <Route path="/careers" element={<CareerRecommendationPage />} />
-            <Route path="/skill-gaps" element={<SkillGapAnalysisPage />} />
-            <Route path="/roadmap" element={<PersonalizedRoadmapPage />} />
+              {/* Skill Development (Features 8-10) */}
+              <Route path="/careers" element={<CareerRecommendationPage />} />
+              <Route path="/skill-gaps" element={<SkillGapAnalysisPage />} />
+              <Route path="/roadmap" element={<PersonalizedRoadmapPage />} />
 
-            {/* Fallback */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </LearningProvider>
+              {/* Fallback */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </LearningProvider>
+    </ThemeProvider>
   );
 }
 

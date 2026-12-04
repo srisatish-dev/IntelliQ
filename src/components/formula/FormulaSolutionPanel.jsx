@@ -39,7 +39,7 @@ export function FormulaSolutionPanel({
 
   if (isSolving) {
     return (
-      <div className="lg:col-span-7">
+      <div className="lg:col-span-8">
         <LoadingState message="Identifying formula, extracting knowns, and deriving step-by-step solution..." />
       </div>
     );
@@ -47,7 +47,7 @@ export function FormulaSolutionPanel({
 
   if (!solution) {
     return (
-      <div className="lg:col-span-7">
+      <div className="lg:col-span-8">
         <EmptyState
           icon={Sigma}
           title="Enter a problem to view its step-by-step derivation"
@@ -58,12 +58,12 @@ export function FormulaSolutionPanel({
   }
 
   return (
-    <div className="lg:col-span-7 flex flex-col gap-5">
+    <div className="lg:col-span-8 flex flex-col gap-5">
       {/* 1-3: Understanding & Formula */}
-      <Card className="flex flex-col gap-4">
+      <Card variant="tint" className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-border-subtle">
-          <span className="text-xs font-semibold text-accent-text">
-            1–3. Problem Understanding &amp; Formula Selection
+          <span className="text-xs font-bold uppercase tracking-wider text-accent-text">
+            01–03 · Problem Understanding &amp; Formula
           </span>
           <Badge tone="accent">{solution.domain}</Badge>
         </div>
@@ -73,11 +73,11 @@ export function FormulaSolutionPanel({
           {solution.problemUnderstanding}
         </p>
 
-        <div className="rounded-lg bg-canvas border border-border-subtle px-4 py-3 flex flex-col items-center justify-center gap-1 text-center">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+        <div className="rounded-2xl bg-surface border border-accent-primary/25 px-5 py-4 flex flex-col items-center justify-center gap-1.5 text-center shadow-card">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">
             {solution.formulaName}
           </span>
-          <code className="font-mono text-sm sm:text-base font-semibold text-accent-tint-text">
+          <code className="font-mono text-base sm:text-lg font-bold text-accent-text">
             {solution.formulaEquation}
           </code>
         </div>
@@ -129,27 +129,30 @@ export function FormulaSolutionPanel({
         </div>
       </Card>
 
-      {/* 6-7: Step-by-Step Solution & Final Answer */}
-      <Card className="flex flex-col gap-4">
-        <span className="text-xs font-semibold text-accent-text">
-          6–7. Step-by-Step Derivation &amp; Final Answer
+      {/* 6-7: Numbered Derivation Timeline & Final Answer */}
+      <Card className="flex flex-col gap-5">
+        <span className="text-xs font-bold uppercase tracking-wider text-accent-text">
+          06–07 · Step-by-Step Derivation &amp; Final Answer
         </span>
 
-        <ol className="flex flex-col gap-3">
+        <ol className="relative flex flex-col gap-4 pl-5 border-l-2 border-accent-primary/25 ml-3">
           {solution.steps.map((step) => (
             <li
               key={step.stepNumber}
-              className="p-3.5 rounded-lg bg-surface-subtle border border-border-subtle flex flex-col gap-2"
+              className="relative p-4 rounded-2xl bg-surface-subtle border border-border-subtle flex flex-col gap-2"
             >
+              <span className="absolute -left-[33px] top-4 w-6 h-6 rounded-full bg-accent-primary text-white font-mono text-[11px] font-bold flex items-center justify-center shadow-xs">
+                {step.stepNumber}
+              </span>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs sm:text-sm font-semibold text-text-primary">
+                <span className="text-xs sm:text-sm font-bold text-text-primary">
                   Step {step.stepNumber}: {step.title}
                 </span>
                 <button
                   type="button"
                   disabled={isAnsweringFollowUp}
                   onClick={() => handleQuickStepAsk(step.stepNumber)}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent-text hover:underline cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-border-subtle hover:border-accent-primary/50 text-[11px] font-semibold text-accent-text cursor-pointer disabled:opacity-50"
                 >
                   <HelpCircle className="w-3 h-3" aria-hidden="true" />
                   <span>Ask about Step {step.stepNumber}</span>
@@ -158,8 +161,8 @@ export function FormulaSolutionPanel({
               <p className="text-xs text-text-secondary leading-relaxed">
                 {step.explanation}
               </p>
-              <div className="rounded-md bg-canvas border border-border-subtle px-3 py-2 overflow-x-auto">
-                <code className="font-mono text-xs text-accent-tint-text tabular-nums whitespace-pre">
+              <div className="rounded-xl bg-surface border border-border-subtle px-3.5 py-2.5 overflow-x-auto">
+                <code className="font-mono text-xs text-accent-text font-semibold tabular-nums whitespace-pre">
                   {step.equation}
                 </code>
               </div>
