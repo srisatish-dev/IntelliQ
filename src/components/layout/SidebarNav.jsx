@@ -11,6 +11,9 @@ function getInitialExpandedGroups(pathname) {
     'career-discovery': true,
     'skill-assessment': true,
     'learning-path': true,
+    'mental-clarity': true,
+    'co-study': true,
+    'calm-recovery': true,
   };
 
   for (const section of NAVIGATION_SECTIONS) {

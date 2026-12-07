@@ -16,6 +16,7 @@ export function TopBar({ onOpenMobileNav }) {
 
   const isAcademic = routeMeta.section === 'Academic Learning';
   const isSkills = routeMeta.section === 'Skill Development';
+  const isWellbeing = routeMeta.section === 'Student Well-being & Mental Wellness';
 
   return (
     <header className="sticky top-0 z-30 px-4 sm:px-6 lg:px-8 pt-3">
@@ -31,12 +32,12 @@ export function TopBar({ onOpenMobileNav }) {
             <Menu className="w-5 h-5" aria-hidden="true" />
           </button>
 
-          <nav aria-label="Workspace Sections" className="hidden md:flex items-center gap-5">
+          <nav aria-label="Workspace Sections" className="hidden md:flex items-center gap-3.5 xl:gap-5 shrink-0">
             <NavLink
               to="/"
               end
               className={({ isActive }) =>
-                `py-1 text-xs font-semibold border-b-2 transition-colors ${
+                `py-1 text-xs font-semibold border-b-2 whitespace-nowrap transition-colors ${
                   isActive
                     ? 'border-accent-primary text-text-primary'
                     : 'border-transparent text-text-muted hover:text-text-primary'
@@ -47,7 +48,7 @@ export function TopBar({ onOpenMobileNav }) {
             </NavLink>
             <Link
               to="/tutor"
-              className={`py-1 text-xs font-semibold border-b-2 transition-colors ${
+              className={`py-1 text-xs font-semibold border-b-2 whitespace-nowrap transition-colors ${
                 isAcademic
                   ? 'border-accent-primary text-text-primary'
                   : 'border-transparent text-text-muted hover:text-text-primary'
@@ -57,13 +58,23 @@ export function TopBar({ onOpenMobileNav }) {
             </Link>
             <Link
               to="/careers"
-              className={`py-1 text-xs font-semibold border-b-2 transition-colors ${
+              className={`py-1 text-xs font-semibold border-b-2 whitespace-nowrap transition-colors ${
                 isSkills
                   ? 'border-accent-primary text-text-primary'
                   : 'border-transparent text-text-muted hover:text-text-primary'
               }`}
             >
               Skill Development
+            </Link>
+            <Link
+              to="/mind-dump"
+              className={`py-1 text-xs font-semibold border-b-2 whitespace-nowrap transition-colors ${
+                isWellbeing
+                  ? 'border-accent-primary text-text-primary'
+                  : 'border-transparent text-text-muted hover:text-text-primary'
+              }`}
+            >
+              Well-being
             </Link>
           </nav>
 
@@ -76,7 +87,7 @@ export function TopBar({ onOpenMobileNav }) {
 
         {/* Right: Active Target Context, Light/Dark Pill Switch, Primary CTA */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <span className="hidden xl:inline-flex items-center px-3 py-1.5 rounded-full bg-surface-subtle border border-border-subtle text-[11px] font-semibold text-text-secondary tabular-nums">
+          <span className="hidden 2xl:inline-flex items-center px-3 py-1.5 rounded-full bg-surface-subtle border border-border-subtle text-[11px] font-semibold text-text-secondary tabular-nums">
             {STUDENT_PROFILE.semester} • {selectedCareer?.title || STUDENT_PROFILE.targetRole}
           </span>
 

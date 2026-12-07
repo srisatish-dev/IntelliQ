@@ -12,6 +12,7 @@ import {
   Sigma,
   BarChart3,
   Map,
+  Heart,
 } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { SidebarNav } from './SidebarNav';
@@ -66,6 +67,13 @@ const DOCK_ITEMS = [
     to: '/roadmap',
     icon: Map,
     match: (p) => p === '/roadmap',
+  },
+  {
+    label: 'Well-being & Wellness',
+    to: '/mind-dump',
+    icon: Heart,
+    match: (p) =>
+      p === '/mind-dump' || p === '/study-companion' || p === '/stress-relief',
   },
 ];
 

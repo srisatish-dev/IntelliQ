@@ -16,7 +16,12 @@ import {
   ProgressRing,
 } from '../components/ui';
 import { useLearning } from '../context/LearningContext';
-import { ACADEMIC_FEATURES, SKILL_FEATURES } from '../data/navigation';
+import { useWellbeing } from '../context/WellbeingContext';
+import {
+  ACADEMIC_FEATURES,
+  SKILL_FEATURES,
+  WELLBEING_FEATURES,
+} from '../data/navigation';
 import { STUDENT_PROFILE } from '../data/overviewData';
 
 const QUICK_LAUNCH_TILES = [
@@ -62,6 +67,7 @@ export function OverviewPage() {
     skillGapAnalysis,
     roadmapProgress,
   } = useLearning();
+  const { mindDumpSummary, matchedPartner, wellnessStats } = useWellbeing();
 
   const nextRec = adaptivePlan.recommendations[0];
   const nextFocusTopic = nextRec?.topic || STUDENT_PROFILE.currentFocus;
@@ -87,6 +93,35 @@ export function OverviewPage() {
       title: `${roadmapProgress.completedCount} / ${roadmapProgress.totalCount} Milestones`,
       meta: `${roadmapProgress.percentage}% roadmap complete`,
       to: '/roadmap',
+    },
+  ];
+
+  const wellbeingCards = [
+    {
+      title: WELLBEING_FEATURES[0]?.label || 'Mind Dump Box',
+      meta: `${mindDumpSummary.pendingCount} pending • ${mindDumpSummary.laterCount} planned later`,
+      description: 'Unload thoughts, prioritize tasks, and regain focus.',
+      to: '/mind-dump',
+      icon: WELLBEING_FEATURES[0]?.icon,
+      tag: 'Clarity',
+    },
+    {
+      title: WELLBEING_FEATURES[1]?.label || 'Digital Twin: Study Companion',
+      meta: matchedPartner
+        ? `Paired with ${matchedPartner.name}`
+        : 'Ready to match with a co-study partner',
+      description: 'Share session goals and study together with live timers.',
+      to: '/study-companion',
+      icon: WELLBEING_FEATURES[1]?.icon,
+      tag: 'Co-Study',
+    },
+    {
+      title: WELLBEING_FEATURES[2]?.label || 'Stress Relief & Relaxation',
+      meta: `${wellnessStats.totalMindfulMinutes} calm min logged`,
+      description: 'Guided breathing, short meditations, and desk resets.',
+      to: '/stress-relief',
+      icon: WELLBEING_FEATURES[2]?.icon,
+      tag: 'Calm Break',
     },
   ];
 
@@ -468,6 +503,63 @@ export function OverviewPage() {
                         {stage.title}
                       </span>
                       <span className="text-xs text-text-secondary">{stage.meta}</span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </Card>
+      </section>
+
+      {/* 5. Module 3: Student Well-being & Mental Wellness */}
+      <section aria-label="Student well-being and mental wellness">
+        <Card className="p-6 flex flex-col gap-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h2 className="font-display text-lg font-extrabold text-text-primary">
+                  Student Well-being &amp; Mental Wellness
+                </h2>
+                <Badge tone="success">Sustainable Focus</Badge>
+              </div>
+              <p className="text-xs text-text-secondary mt-1">
+                Balance academic momentum with mental clarity, peer co-study, and calm recovery breaks.
+              </p>
+            </div>
+            <Button to="/stress-relief" variant="secondary" size="sm">
+              <span>Take Calm Break</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {wellbeingCards.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link key={item.to} to={item.to} className="group block h-full">
+                  <div className="h-full p-4 rounded-2xl bg-surface-subtle border border-border-subtle group-hover:border-accent-primary/50 transition-all flex flex-col justify-between gap-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-accent-tint text-accent-tint-text text-[11px] font-bold">
+                        {item.tag}
+                      </span>
+                      {Icon ? (
+                        <Icon
+                          className="w-4 h-4 text-text-muted group-hover:text-accent-text transition-colors"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <span className="text-sm font-bold text-text-primary">
+                        {item.title}
+                      </span>
+                      <span className="text-xs font-medium text-accent-text">
+                        {item.meta}
+                      </span>
+                      <span className="text-xs text-text-secondary leading-relaxed">
+                        {item.description}
+                      </span>
                     </div>
                   </div>
                 </Link>

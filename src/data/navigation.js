@@ -16,6 +16,11 @@ import {
   Compass,
   Gauge,
   Milestone,
+  Heart,
+  Inbox,
+  Users,
+  Wind,
+  Sparkles,
 } from 'lucide-react';
 
 export const OVERVIEW_ROUTE = {
@@ -215,6 +220,72 @@ export const NAVIGATION_SECTIONS = [
       },
     ],
   },
+  {
+    id: 'wellbeing',
+    title: 'Student Well-being & Mental Wellness',
+    groups: [
+      {
+        id: 'mental-clarity',
+        label: 'Mental Clarity',
+        icon: Sparkles,
+        items: [
+          {
+            id: 'mind-dump',
+            featureNumber: 11,
+            label: 'Mind Dump Box',
+            shortLabel: 'Mind Dump Box',
+            path: '/mind-dump',
+            section: 'Student Well-being & Mental Wellness',
+            groupLabel: 'Mental Clarity',
+            categoryTag: 'Clarity',
+            description:
+              'Capture stray thoughts, tasks, ideas, and reminders cleanly so you can regain study focus.',
+            icon: Inbox,
+          },
+        ],
+      },
+      {
+        id: 'co-study',
+        label: 'Social Accountability',
+        icon: Users,
+        items: [
+          {
+            id: 'study-companion',
+            featureNumber: 12,
+            label: 'Digital Twin: Study Companion',
+            shortLabel: 'Study Companion',
+            path: '/study-companion',
+            section: 'Student Well-being & Mental Wellness',
+            groupLabel: 'Social Accountability',
+            categoryTag: 'Co-Study',
+            description:
+              'Match with a virtual peer study partner, share session goals, and co-study with live timers.',
+            icon: Users,
+          },
+        ],
+      },
+      {
+        id: 'calm-recovery',
+        label: 'Calm & Recovery',
+        icon: Heart,
+        items: [
+          {
+            id: 'stress-relief',
+            featureNumber: 13,
+            label: 'Stress Relief & Relaxation',
+            shortLabel: 'Stress Relief',
+            path: '/stress-relief',
+            section: 'Student Well-being & Mental Wellness',
+            groupLabel: 'Calm & Recovery',
+            categoryTag: 'Wellness',
+            description:
+              'Take guided breathing breaks, short mindfulness sessions, and simple grounding activities.',
+            icon: Wind,
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const ALL_FEATURE_ROUTES = NAVIGATION_SECTIONS.flatMap((section) =>
@@ -226,6 +297,10 @@ export const ACADEMIC_FEATURES = NAVIGATION_SECTIONS[0].groups.flatMap(
 );
 
 export const SKILL_FEATURES = NAVIGATION_SECTIONS[1].groups.flatMap(
+  (group) => group.items
+);
+
+export const WELLBEING_FEATURES = NAVIGATION_SECTIONS[2].groups.flatMap(
   (group) => group.items
 );
 
