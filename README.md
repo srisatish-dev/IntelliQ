@@ -1,80 +1,102 @@
-# IntelliQ — AI Learning & Skill Development Workspace
+# IntelliQ - AI-Based Smart Education Intelligence Platform
 
-IntelliQ is an academic learning and career skill-development web application built with React, Vite, and Tailwind CSS. It brings together 10 connected student workflows spanning guided tutoring, PDF study assistance, visual concept mapping, quiz evaluation, step-by-step formula solving, adaptive planning, progress analytics, career matching, skill gap benchmarking, and milestone-driven roadmaps.
+## Problem Statement
 
----
+**[Exact Problem Title – To Be Confirmed]**
 
-## Core Modules
+Traditional educational systems often follow standardized teaching and learning approaches that do not adequately address the individual learning requirements, career skill development needs, and overall well-being of students. Many learners struggle to grasp complex academic concepts, locate and digest suitable study materials, evaluate their learning progress accurately, and pinpoint specific subject strengths and weaknesses.
 
-### Workspace Overview (`/`)
-- Live summary dashboard displaying overall mastery gauges, quiz average trend, subject readiness bars, recent assessments, next adaptive recommendation, quick-launch feature tiles, and dual **Light / Dark** theme switching.
+Beyond coursework, students frequently lack structured guidance for exploring suitable career paths, benchmarking required competencies, identifying existing skill gaps, and following an organized learning roadmap. At the same time, academic workload, mental clutter, and studying in isolation can reduce motivation, focus, and productivity. There is a clear need for an integrated educational platform that brings personalized academic learning, career-oriented skill development, and student well-being together in one unified workspace.
 
-### Academic Learning Suite
-1. **AI Personal Tutor (`/tutor`)** — Interactive, subject-aware studio with conversation history, Socratic guidance, follow-up prompts, and "Explain Simpler" depth adjustment.
-2. **AI Study Material Assistant (`/materials`)** — Client-side PDF upload and text extraction (`pdfjs-dist`) paired with a split-pane document reader, suggested actions (`Summarize Document`, `Explain a Topic`), and page-cited Q&A.
-3. **AI Concept Connection & Simplification (`/concepts`)** — Simplifies difficult topics into structured explanations, analogies, prerequisites, subtopics, and an interactive SVG concept map with a docked node inspector.
-4. **AI Quiz Generator & Answer Evaluator (`/quiz`)** — Custom quiz setup (subject, topic, difficulty, question count), focused quiz runner, answer evaluation with explanations, topic breakdown, and automatic sync to learning analytics.
-5. **AI Formula & Problem-Solving Assistant (`/formula-solver`)** — Identifies governing formulas, explains applicability, extracts knowns/unknowns, and renders numbered step-by-step derivations with follow-up Q&A.
-6. **AI Adaptive Learning (`/adaptive`)** — Calibrates difficulty (`Easy`, `Medium`, `Hard`) and prioritizes what to revise next based on quiz performance and topic mastery.
-7. **AI Learning Progress & Weakness Analyzer (`/analytics`)** — Tracks learning progress KPIs, SVG score trend charts, subject-wise performance, strengths/weaknesses, and recent assessment history.
+## Description
 
-### Skill Development Pathway
-8. **AI Career Recommendation (`/careers`)** — Matches student interests, coursework, and proficiency levels to ranked career roles with compatibility scoring.
-9. **Skill Gap Analysis (`/skill-gaps`)** — Benchmarks current proficiency sliders against selected role requirements, categorizing skills into **Matching**, **Partially Developed**, and **Missing**, ordered by priority.
-10. **Personalized Roadmap (`/roadmap`)** — Generates prerequisite-ordered learning phases from identified skill gaps (skipping already-mastered skills), with estimated durations, interactive milestone checklists, phase filters, and live completion tracking.
+IntelliQ is an AI-based smart education intelligence platform built to elevate the overall student learning experience through three integrated modules: Academic Learning, Skill Development, and Student Well-being & Mental Wellness. The Academic Learning module supports day-to-day coursework with a personal tutor, study material assistant, visual concept simplification, quiz generation and evaluation, step-by-step formula solving, adaptive study recommendations, and performance analytics.
 
----
+The Skill Development module guides students from exploration to execution by recommending relevant career tracks, analyzing skill gaps against target benchmarks, and generating personalized learning roadmaps. To help learners stay balanced and focused, the Student Well-being & Mental Wellness module provides a Mind Dump Box for organizing thoughts and tasks, a Digital Twin Study Companion for virtual collaborative co-study sessions, and Stress Relief & Relaxation tools featuring guided breathing, mindfulness, and calming breaks. The current repository runs as a demo-first interactive web prototype with client-side service modules and local browser state.
 
-## Tech Stack
+## Key Features
 
-- **Frontend:** React 19, React Router DOM 7
-- **Build Tooling:** Vite 6
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) with custom Light & Dark CSS design tokens
-- **PDF Processing:** `pdfjs-dist` (client-side text extraction)
-- **Icons:** `lucide-react`
+### Module 1 – Academic Learning
 
----
+1. **AI Personal Tutor** – Provides personalized academic assistance and doubt clarification.
+2. **AI Study Material Assistant** – Helps students upload, explore, and summarize study materials.
+3. **AI Concept Connection & Simplification** – Simplifies complex concepts and connects related topics.
+4. **AI Quiz Generator & Answer Evaluator** – Generates quizzes and evaluates student answers.
+5. **AI Formula & Problem-Solving Assistant** – Provides formula explanations and step-by-step solutions.
+6. **AI Adaptive Learning** – Adjusts learning recommendations based on student performance.
+7. **AI Learning Progress & Weakness Analyzer** – Tracks progress and identifies strengths and weaknesses.
 
-## Project Structure
+### Module 2 – Skill Development
 
-```text
-src/
-├── components/
-│   ├── analytics/    # Score trend SVG chart
-│   ├── concepts/     # Interactive SVG concept map & breakdown panels
-│   ├── formula/      # Problem input & step-by-step derivation panels
-│   ├── layout/       # Floating dock, collapsible sidebar, top bar, mobile drawer
-│   ├── materials/    # PDF upload dropzone, extracted reader, & Q&A panel
-│   ├── quiz/         # Quiz setup, runner, & evaluation panels
-│   ├── skills/       # Career profile form
-│   ├── tutor/        # Session sidebar & message list
-│   └── ui/           # Shared primitives (Card, Button, Badge, ProgressRing, Tabs, etc.)
-├── context/          # LearningContext (shared progress/roadmap state) & ThemeContext
-├── data/             # Navigation metadata, seed analytics, & career presets
-├── pages/
-│   ├── OverviewPage.jsx
-│   ├── academic/     # Tutor, Materials, Concepts, Quiz, Formula Solver, Adaptive, Analytics
-│   └── skills/       # Careers, Skill Gap Analysis, Personalized Roadmap
-└── services/         # Modular service layer (PDF, Tutor, Quiz, Formula, Analytics, Career, Roadmap)
-```
+8. **AI Career Recommendation** – Suggests suitable career paths based on student interests.
+9. **Skill Gap Analysis** – Identifies the skills required for a selected career and existing skill gaps.
+10. **Personalized Learning Roadmap** – Provides a structured learning path for career development.
 
-> **Note:** AI responses, concept breakdowns, quiz generation, and calculations currently use local service modules separated from UI components so external AI APIs (such as Gemini) or a backend can be integrated cleanly later.
+### Module 3 – Student Well-being & Mental Wellness
 
----
+11. **Mind Dump Box** – Helps students capture, organize, and prioritize their thoughts and tasks.
+12. **Digital Twin – Study Companion** – Connects students through virtual collaborative study sessions.
+13. **Stress Relief & Relaxation** – Offers guided breathing, mindfulness, meditation, and relaxation activities.
 
-## Getting Started
+## Technologies Used
 
-### Prerequisites
-- Node.js 18+ and npm
+### Implemented (Current Prototype)
 
-### Installation & Development
-```bash
-npm install
-npm run dev
-```
+- **Frontend:** React, Vite, React Router DOM
+- **Styling & Icons:** Tailwind CSS, Lucide React
+- **PDF Processing:** `pdfjs-dist` (client-side PDF text extraction)
+- **Data Visualization:** Custom interactive SVG charts, progress rings, and concept graphs
+- **Application Logic & Storage:** Modular JavaScript services with local JSON/seed data and browser `localStorage` persistence
 
-### Production Build & Preview
-```bash
-npm run build
-npm run preview
-```
+### Planned / Future Extensions
+
+- **Backend:** Python, FastAPI
+- **AI Integration:** Google Gemini API
+- **Server-Side PDF & Math Processing:** PyMuPDF, SymPy
+- **Extended Charting:** Recharts
+
+## Tools Used
+
+- Visual Studio Code
+- Git and GitHub
+- Antigravity IDE
+- Stitch (UI design)
+
+## Team Members
+
+| Name | Roll Number | Role |
+|---|---|---|
+| SRI SATISH B | 7376252AD342 | Team Lead & System Integration |
+| JEEVENTIKA R | 7376252AD198 | Academic Learning Module |
+| HEMAVATHI B | 7376252AD184 | Skill Development Module |
+| PREETHIKA K | 7376252AD283 | Student Well-being Module |
+| KAMALESH P | 7376252AD203 | AI Integration & Backend |
+| VARSHINI M | 7376251CS459 | Frontend Development & UI/UX |
+
+## How to Run
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/srisatish-dev/IntelliQ.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd IntelliQ
+   ```
+
+3. Install the frontend dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the application in your browser using the local URL displayed by Vite (typically `http://localhost:5173`).
