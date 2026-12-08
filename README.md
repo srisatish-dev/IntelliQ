@@ -2,7 +2,7 @@
 
 ## Problem Statement
 
-**[Exact Problem Title – To Be Confirmed]**
+IntelliQ - AI-Based Smart Education Intelligence Platform
 
 Traditional educational systems often follow standardized teaching and learning approaches that do not adequately address the individual learning requirements, career skill development needs, and overall well-being of students. Many learners struggle to grasp complex academic concepts, locate and digest suitable study materials, evaluate their learning progress accurately, and pinpoint specific subject strengths and weaknesses.
 
